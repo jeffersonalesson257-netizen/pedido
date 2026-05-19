@@ -1,0 +1,50 @@
+# ═══════════════════════════════════════════════
+#  Grupo Gritsch — Portal de Pedidos v4
+#  Hostinger .htaccess
+# ═══════════════════════════════════════════════
+
+Options -Indexes
+
+# ── Charset ──────────────────────────────────
+AddDefaultCharset UTF-8
+
+# ── Gzip Compression ─────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
+</IfModule>
+
+# ── Browser Cache ─────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html                  "access plus 1 hour"
+  ExpiresByType text/css                   "access plus 1 month"
+  ExpiresByType application/javascript     "access plus 1 month"
+  ExpiresByType image/jpeg                 "access plus 1 year"
+  ExpiresByType image/png                  "access plus 1 year"
+  ExpiresByType image/svg+xml              "access plus 1 year"
+  ExpiresByType font/woff2                 "access plus 1 year"
+</IfModule>
+
+# ── Security Headers ──────────────────────────
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-XSS-Protection "1; mode=block"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ── SPA Fallback: all routes → index.html ─────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Skip if file or directory actually exists
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Route everything else to index.html
+  RewriteRule ^(.*)$ index.html [L,QSA]
+</IfModule>
+
+# ── Error Pages ───────────────────────────────
+ErrorDocument 404 /index.html
