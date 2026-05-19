@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+
+# Portal interno — sem indexação pública
